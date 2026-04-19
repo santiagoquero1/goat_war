@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GOAT WAR — El 10 vs El 7</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>⚽</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="goat_war.css" />
+</head>
+<body>
+
+<!-- ═══════ SPLASH ═══════ -->
+<div id="screen-splash" class="screen screen--active">
+  <div class="splash__logo">
+    <span class="splash__goat">GOAT</span>
+    <span class="splash__war">WAR</span>
+  </div>
+  <p class="splash__sub">Cargando el mundo…</p>
+  <div class="splash__bar"><div class="splash__bar-fill" id="splash-bar-fill"></div></div>
+</div>
+
+<!-- ═══════ WELCOME ═══════ -->
+<div id="screen-welcome" class="screen">
+  <div class="welcome__scroll-wrap">
+    <header class="welcome__header">
+      <h1 class="welcome__title">GOAT WAR</h1>
+      <p class="welcome__tagline">La guerra por la dominación mundial ha comenzado</p>
+    </header>
+
+    <div class="welcome__name-wrap">
+      <label for="input-username" class="welcome__label">Pon aquí tu nombre de batalla</label>
+      <input id="input-username" class="welcome__input" type="text" maxlength="20"
+             placeholder="ej. xXGoatSlayer" autocomplete="off" />
+      <span class="welcome__input-error" id="username-error"></span>
+    </div>
+
+    <p class="welcome__choose">Elige tu leyenda</p>
+
+    <div class="team-cards">
+      <button class="team-card team-card--diez" id="btn-messi">
+        <div class="team-card__glow"></div>
+        <div class="team-card__badge">TEAM</div>
+        <span class="team-card__flag">🇦🇷</span>
+        <h2 class="team-card__name">EL<br>NÚMERO 10</h2>
+        <p class="team-card__alias">La Leyenda Argentina · El Campeón</p>
+        <div class="team-card__stats">
+          <span class="team-card__stat"><b id="messi-players">1.2K</b> guerreros</span>
+          <span class="team-card__stat"><b id="messi-countries">64</b> países</span>
+        </div>
+        <div class="team-card__cta">⚽ UNIRME AL 10</div>
+      </button>
+
+      <div class="vs-divider">
+        <div class="vs-divider__line"></div>
+        <span class="vs-divider__text">VS</span>
+        <div class="vs-divider__line"></div>
+      </div>
+
+      <button class="team-card team-card--siete" id="btn-ronaldo">
+        <div class="team-card__glow"></div>
+        <div class="team-card__badge">TEAM</div>
+        <span class="team-card__flag">🇵🇹</span>
+        <h2 class="team-card__name">EL<br>MÍTICO 7</h2>
+        <p class="team-card__alias">La Leyenda Europea · El Rey</p>
+        <div class="team-card__stats">
+          <span class="team-card__stat"><b id="ronaldo-players">980</b> guerreros</span>
+          <span class="team-card__stat"><b id="ronaldo-countries">58</b> países</span>
+        </div>
+        <div class="team-card__cta">🔥 UNIRME AL 7</div>
+      </button>
+    </div>
+
+    <p class="welcome__disclaimer">⚔️ La guerra por el dominio mundial comienza al elegir tu bando</p>
+<p class="welcome__credits">Creado por Santiago Quero</p>
+  </div>
+</div>
+
+<!-- ═══════ GAME ═══════ -->
+<div id="screen-game" class="screen">
+
+  <nav class="game-nav">
+    <span class="game-nav__logo">⚽ GOAT WAR</span>
+    <div class="game-nav__player">
+      <span class="game-nav__avatar" id="nav-avatar">🏅</span>
+      <span class="game-nav__username" id="nav-username">—</span>
+      <span class="game-nav__team-badge" id="nav-team-badge">—</span>
+    </div>
+    <div class="game-nav__actions">
+    </div>
+  </nav>
+
+  <!-- COUNTDOWN 2030 -->
+  <!-- ══ BLOQUE 1: reemplaza <div class="countdown-bar">...</div> ══ -->
+<div class="countdown-bar">
+  <!-- Scanner diagonal (visible solo en dark) -->
+  <div class="banner-scanner"></div>
+  <!-- Corners HUD (visibles solo en dark) -->
+  <div class="neon-corner tl"></div>
+  <div class="neon-corner tr"></div>
+ 
+  <span class="countdown-bar__label">✕ &nbsp;la guerra termina en</span>
+ 
+  <div class="countdown-bar__units">
+    <div class="countdown-unit">
+      <span class="countdown-unit__val" id="cd-days">—</span>
+      <span class="countdown-unit__lbl">días</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-unit__val" id="cd-hours">—</span>
+      <span class="countdown-unit__lbl">hrs</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-unit__val" id="cd-mins">—</span>
+      <span class="countdown-unit__lbl">min</span>
+    </div>
+    <span class="countdown-sep">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-unit__val" id="cd-secs">—</span>
+      <span class="countdown-unit__lbl">seg</span>
+    </div>
+  </div>
+ 
+  <span class="countdown-bar__end">🏆 Mundial 2030</span>
+</div>
+
+  <!-- BARRA GLOBAL -->
+  <section class="global-bar-section">
+  <div class="global-bar__labels">
+    <span class="global-bar__label global-bar__label--diez">🇦🇷 EL 10 <strong id="global-messi-pct">50%</strong></span>
+    <span class="global-bar__title">DOMINIO MUNDIAL</span>
+    <span class="global-bar__label global-bar__label--siete"><strong id="global-ronaldo-pct">50%</strong> EL 7 🇵🇹</span>
+  </div>
+ 
+  <div class="global-bar__track-wrap">
+    <!-- Glow externo dinámico (neón en dark, suave en light) -->
+    <div id="neon-track-glow" style="position:absolute;inset:-4px;border-radius:5px;pointer-events:none;z-index:0;transition:box-shadow 0.6s ease,border 0.6s ease;"></div>
+ 
+    <div class="global-bar__track" style="position:relative;z-index:1;">
+      <div class="global-bar__fill global-bar__fill--diez"  id="global-fill-messi"   style="width:50%"></div>
+      <div class="global-bar__fill global-bar__fill--siete" id="global-fill-ronaldo" style="width:50%"></div>
+ 
+      <div class="neon-divider" id="neon-divider" style="left:50%"></div>
+
+    </div>
+ 
+    <div class="global-bar__pct-bubble" id="global-pct-bubble" style="left:50%">
+      <div class="global-bar__pct-inner">
+        <span class="global-bar__pct-diez"  id="pct-bubble-messi">50%</span>
+        <span class="global-bar__pct-sep">vs</span>
+        <span class="global-bar__pct-siete" id="pct-bubble-ronaldo">50%</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Power dots (estilo adaptado automáticamente por CSS) -->
+  <div class="neon-power-dots" id="neon-power-dots">
+    <div class="neon-dot" id="ndot0"></div>
+    <div class="neon-dot" id="ndot1"></div>
+    <div class="neon-dot" id="ndot2"></div>
+    <div class="neon-dot" id="ndot3"></div>
+    <div class="neon-dot" id="ndot4"></div>
+    <div class="neon-dot" id="ndot5"></div>
+    <div class="neon-dot" id="ndot6"></div>
+    <div class="neon-dot" id="ndot7"></div>
+    <div class="neon-dot" id="ndot8"></div>
+    <div class="neon-dot" id="ndot9"></div>
+  </div>
+ 
+  <div class="global-bar__counts">
+    <span id="global-messi-clicks">0 clicks</span>
+    <span id="global-ronaldo-clicks">0 clicks</span>
+  </div>
+ 
+  <!-- Línea inferior (neón en dark, suave en light) -->
+  <div class="neon-bottom-line"></div>
+</section>
+
+  <!-- LAYOUT -->
+  <main class="game-main">
+
+    <!-- SIDEBAR IZQUIERDA -->
+    <aside class="game-sidebar game-sidebar--left" id="game-sidebar-left">
+      <button class="sidebar-close" id="btn-sidebar-close-left">✕</button>
+      <div class="sidebar-panel">
+  <h3 class="sidebar-panel__title">📊 MIS STATS</h3>
+  <div class="taunt-box" id="taunt-box">
+    <span id="taunt-text">Preparando algo épico…</span>
+  </div>
+  <ul class="stats-list">
+    <li class="stats-list__item">
+      <span class="stats-list__label">Clicks totales</span>
+      <span class="stats-list__value" id="stat-total-clicks">0</span>
+    </li>
+    <li class="stats-list__item">
+      <span class="stats-list__label">Clicks / seg</span>
+      <span class="stats-list__value" id="stat-cps">0.0</span>
+    </li>
+    <li class="stats-list__item">
+      <span class="stats-list__label">Países dominados</span>
+      <span class="stats-list__value" id="stat-countries-dominated">0</span>
+    </li>
+    <li class="stats-list__item">
+      <span class="stats-list__label">Mejor racha</span>
+      <span class="stats-list__value" id="stat-best-streak">0</span>
+    </li>
+  </ul>
+</div>
+      <div class="sidebar-panel sidebar-panel--ranking">
+  <button class="ranking-toggle-btn" id="btn-ranking-toggle" aria-expanded="false">
+    <h3 class="sidebar-panel__title">🏆 RANKING MUNDIAL</h3>
+    <span class="ranking-chevron" id="ranking-chevron">▼</span>
+  </button>
+  <div class="ranking-body" id="ranking-body">
+  <div class="leaderboard-tabs">
+          <button class="leaderboard-tab leaderboard-tab--active" data-tab="all">Global</button>
+          <button class="leaderboard-tab" data-tab="messi">🇦🇷 El 10</button>
+          <button class="leaderboard-tab" data-tab="ronaldo">🇵🇹 El 7</button>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list">
+          <li class="leaderboard-item leaderboard-item--skeleton">Cargando…</li>
+        </ol>
+        <button class="leaderboard-refresh" id="btn-refresh-leaderboard">↻ Actualizar</button>
+      </div><!-- /ranking-body -->
+      </div>
+      <div class="sidebar-panel sidebar-panel--ranking" id="sidebar-panel-misiones">
+        <button class="ranking-toggle-btn" id="btn-misiones-toggle" aria-expanded="false">
+          <h3 class="sidebar-panel__title">📅 MISIONES DIARIAS</h3>
+          <span class="ranking-chevron" id="misiones-chevron">▼</span>
+        </button>
+        <div class="ranking-body" id="misiones-body">
+          <ul class="logros-list" id="misiones-list"></ul>
+        </div>
+      </div><!-- /misiones — cerrado AQUÍ -->
+
+      <div class="sidebar-panel sidebar-panel--ranking">
+  <button class="ranking-toggle-btn" id="btn-logros-toggle" aria-expanded="false">
+    <h3 class="sidebar-panel__title">🎖️ MIS LOGROS</h3>
+    <span class="ranking-chevron" id="logros-chevron">▼</span>
+  </button>
+  <div class="ranking-body" id="logros-body">
+    <ul class="logros-list" id="logros-list"></ul>
+  </div>
+</div>
+
+    </aside>
+
+    <!-- MAPA -->
+    <section class="map-section">
+      <div class="map-container" id="map-container">
+
+        <div class="map-focus-overlay" id="map-focus-overlay">
+          <span id="focus-country-name">—</span>
+          <span class="focus-bonus">x2 influencia</span>
+          <span id="focus-timer" class="focus-timer">10:00</span>
+          <button class="focus-cancel" id="focus-cancel-btn">✕</button>
+        </div>
+
+        <div id="world-map-svg-wrapper">
+          <p class="map-loading-msg" id="map-loading-msg">⚽ Cargando mapa del mundo…</p>
+        </div>
+
+        <div class="country-tooltip" id="country-tooltip">
+          <div class="country-tooltip__header">
+            <img class="country-tooltip__flag" id="tt-flag" src="" alt="" onerror="this.style.display='none'" />
+            <span class="country-tooltip__name" id="tt-country-name">País</span>
+          </div>
+          <div class="country-tooltip__bars">
+            <div class="country-tooltip__bar-row">
+              <span class="tt-label tt-label--diez">10</span>
+              <div class="tt-track"><div class="tt-fill tt-fill--diez" id="tt-fill-messi" style="width:50%"></div></div>
+              <span class="tt-pct" id="tt-pct-messi">50%</span>
+            </div>
+            <div class="country-tooltip__bar-row">
+              <span class="tt-label tt-label--siete">7</span>
+              <div class="tt-track"><div class="tt-fill tt-fill--siete" id="tt-fill-ronaldo" style="width:50%"></div></div>
+              <span class="tt-pct" id="tt-pct-ronaldo">50%</span>
+            </div>
+          </div>
+          <div class="country-tooltip__status" id="tt-status">En disputa</div>
+          <button class="country-tooltip__focus-btn" id="tt-focus-btn">🎯 Establecer como FOCO</button>
+        </div>
+
+        <div class="event-banner" id="event-banner">
+          <span class="event-banner__icon" id="event-banner-icon">⚔️</span>
+          <span class="event-banner__text" id="event-banner-text">¡Evento activo!</span>
+          <button class="event-banner__cta" id="event-banner-cta">🗺️ IR</button>
+          <button class="event-banner__close" id="event-banner-close">✕</button>
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <span class="map-legend__item"><span class="map-legend__dot" style="background:#2288dd"></span>Control El 10</span>
+        <span class="map-legend__item"><span class="map-legend__dot" style="background:#5599cc"></span>Lidera El 10</span>
+        <span class="map-legend__item"><span class="map-legend__dot" style="background:#8899aa"></span>Disputado</span>
+        <span class="map-legend__item"><span class="map-legend__dot" style="background:#cc4455"></span>Lidera El 7</span>
+        <span class="map-legend__item"><span class="map-legend__dot" style="background:#cc1133"></span>Control El 7</span>
+        <span class="map-legend__item map-legend__item--hint">🔍 Zoom para ver nombres</span>
+      </div>
+    </section>
+
+       <aside class="game-sidebar game-sidebar--right" id="game-sidebar-right">
+  <button class="sidebar-close" id="btn-sidebar-close-right">✕</button>
+
+  <!-- FEED EN VIVO -->
+  <div class="sidebar-panel sidebar-panel--feed">
+    <h3 class="sidebar-panel__title">⚡ EN VIVO</h3>
+    <ul class="feed-list" id="feed-list"></ul>
+  </div>
+
+  <!-- CHAT EN VIVO -->
+  <div class="sidebar-panel sidebar-panel--chat">
+    <h3 class="sidebar-panel__title">💬 CHAT EN VIVO</h3>
+    <ul class="chat-list" id="chat-list">
+      <li class="chat-item chat-item--system">¡Bienvenido al chat de guerra! ⚔️</li>
+    </ul>
+    <div class="chat-flags" id="chat-flags"></div>
+    <div class="chat-input-wrap">
+      <input id="chat-input" class="chat-input" type="text"
+             maxlength="80" placeholder="Escribe algo…" autocomplete="off" />
+      <button id="chat-send-btn" class="chat-send-btn">➤</button>
+    </div>
+  </div>
+</aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  </main>
+
+  <!-- Botón flotante mobile -->
+  <div class="mobile-click-area">
+    <button class="mobile-click-btn" id="mobile-click-btn">
+      <span class="mobile-click-btn__icon">⚽</span>
+      <span class="mobile-click-btn__label">¡CLICK!</span>
+    </button>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <div class="click-particles" id="click-particles" aria-hidden="true"></div>
+</div>
+
+<!-- MODAL CONQUISTA -->
+<div class="modal-overlay" id="modal-conquest" role="dialog" aria-modal="true" hidden>
+  <div class="modal modal--conquest">
+    <div class="modal__confetti" id="conquest-confetti"></div>
+    <div class="modal__icon">🏆</div>
+    <h2 class="modal__title">¡CONTROL TOTAL!</h2>
+    <p class="modal__body">Tu equipo tomó el control de <strong id="conquest-country">—</strong></p>
+    <p class="modal__bonus" id="conquest-bonus">+500 clicks de bonus</p>
+    <button class="btn btn--primary" id="conquest-close-btn">¡A SEGUIR!</button>
+  </div>
+</div>
+
+<!-- MODAL ATAQUE -->
+<div class="modal-overlay" id="modal-war" role="dialog" aria-modal="true" hidden>
+  <div class="modal modal--war">
+    <div class="modal__icon">⚔️</div>
+    <h2 class="modal__title">¡BAJO ATAQUE!</h2>
+    <p class="modal__body" id="war-taunt">—</p>
+    <p class="modal__body" style="margin-top:6px">El rival está atacando <strong id="war-country">—</strong></p>
+    <div class="modal__actions">
+      <button class="btn btn--danger" id="war-defend-btn">🛡️ ¡DEFENDER!</button>
+      <button class="btn btn--ghost"  id="war-ignore-btn">Ignorar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOGROS -->
+<div class="modal-overlay" id="modal-logros" role="dialog" aria-modal="true" hidden>
+  <div class="modal modal--logros">
+    <div class="modal__icon" style="font-size:48px;margin-bottom:8px">🎖️</div>
+    <h2 class="modal__title">MIS LOGROS</h2>
+    <ul class="logros-list" id="logros-list-modal"></ul>
+    <div style="margin-top:22px;text-align:center">
+      <button class="btn btn--ghost" id="logros-close-btn">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, set, get, onValue, update }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+  import { getAuth, onAuthStateChanged,
+         GoogleAuthProvider, signInWithPopup }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDT9nqtBXZFUsjXmivVI-QZJHWz8srP0wc",
+    authDomain: "web-jueg.firebaseapp.com",
+    databaseURL: "https://web-jueg-default-rtdb.firebaseio.com",
+    projectId: "web-jueg",
+    storageBucket: "web-jueg.firebasestorage.app",
+    messagingSenderId: "652503075539",
+    appId: "1:652503075539:web:ac8c52888d167ac78e6226",
+    measurementId: "G-N92K8MZTFW"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const db   = getDatabase(app);
+  const auth = getAuth(app);
+
+  // Exponer al scope global para que goat_war.js pueda usar
+  import { push, query, orderByChild, limitToLast }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+window.__FB = { db, ref, set, get, onValue, update, push, query, orderByChild, limitToLast, auth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup };
+</script>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="lang.js"></script>
+<script src="goat_war.js"></script>
+</body>
+</html>
